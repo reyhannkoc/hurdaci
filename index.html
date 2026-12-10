@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hurdacı.</title>
+<meta name="description" content="hurdacı. — 40 ft konteynere sığan, asbest kontrollü, modüler akıllı enkaz ayrıştırma ve geri dönüşüm istasyonu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233E3628'/%3E%3Crect x='18' y='18' width='9' height='30' fill='%23E2DBC9'/%3E%3Crect x='34' y='39' width='9' height='9' fill='%23E2DBC9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident studio site for a student engineering venture, calm and earthy
+   IDEA   one 40 ft container that arrives folded on a truck and unfolds into a sorting station
+   PICTURE duotone site photography; a to-scale long section of the container that folds and unfolds
+   COLOUR kum #E2DBC9 ground, toprak #3E3628 ink, kireç #F4F0E6 panels, taş #8C8577 quiet, kil #B5532A accent
+   TYPE   Schibsted Grotesk 800/400 + IBM Plex Mono for labels (brand decision)
+   LAYOUT full-bleed hero with wordmark at the foot; bands alternate kum/kireç/toprak; stacks under 760px */
+:root{color-scheme:light;--kum:#E2DBC9;--toprak:#3E3628;--kirec:#F4F0E6;--tas:#8C8577;--kil:#B5532A;--koyu:#2F2920;--line:#CFC6B1;--soft:#5d5547}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--kum);color:var(--toprak);font:17px/1.6 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.02em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,6.4vw,92px)}
+h3{font-size:23px;letter-spacing:-.02em}
+p{margin:0}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:58ch}
+.sum{font-size:13px;color:var(--soft)}
+.kicker{display:flex;justify-content:space-between;gap:16px;border-top:1px solid currentColor;padding-top:10px;margin-bottom:clamp(28px,4vw,56px);opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--toprak);background:transparent;color:var(--toprak);font:500 15px 'Schibsted Grotesk',sans-serif;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--kil);border-color:var(--kil);color:var(--kirec)}
+.btn:hover{background:var(--toprak);color:var(--kirec);border-color:var(--toprak)}
+.btn:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--kil);outline-offset:3px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--kum) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
+.logo{font-weight:800;letter-spacing:-.035em;font-size:26px;text-decoration:none;line-height:1}
+.top nav{display:flex;gap:22px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.top nav a{flex:none;text-decoration:none;font-size:15px;white-space:nowrap;padding:10px 0}
+.top nav a:hover{color:var(--kil)}
+.hero{position:relative;min-height:min(100svh,940px);display:grid;grid-template-rows:1fr auto;color:var(--kirec);overflow:hidden;background:var(--koyu)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,41,32,.55) 0%,rgba(47,41,32,.5) 40%,rgba(47,41,32,.82) 100%);z-index:0}
+.hero>*{position:relative;z-index:1}
+.hero .meta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;padding:clamp(96px,14vh,160px) max(5vw,16px) 8px}
+.hero .meta p{font-size:clamp(20px,2vw,26px);line-height:1.35;max-width:26ch;font-weight:500}
+.hero .figs{display:flex;gap:28px;justify-content:flex-end;flex-wrap:wrap}
+.hero .figs b{display:block;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.hero .figs span{font-size:14px;opacity:.85}
+.giant{font-weight:800;letter-spacing:-.045em;line-height:.78;font-size:clamp(88px,22.5vw,420px);margin:.16em 0 -.06em -.04em;padding:0 max(3vw,10px);white-space:nowrap}
+.giant span{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.1,1) both}
+@keyframes rise{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+.hero .foot{display:flex;justify-content:space-between;gap:16px;padding:14px max(5vw,16px) 18px;border-top:1px solid rgba(244,240,230,.35);flex-wrap:wrap}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--toprak);margin-top:36px}
+.stats div{padding:20px 16px 22px 0;border-bottom:1px solid var(--line)}
+.stats div:nth-child(odd){border-right:1px solid var(--line)}
+.stats div:nth-child(even){padding-left:20px}
+.stats b{display:block;font-size:clamp(34px,4vw,56px);letter-spacing:-.04em;line-height:1;font-weight:800}
+.stats b em{font-style:normal;color:var(--kil)}
+.stats span{display:block;font-size:15px;margin-top:8px}
+.stats a{font-size:13px;color:var(--tas)}
+figure{margin:0}
+figure img{width:100%;height:100%;object-fit:cover}
+figcaption{margin-top:10px;color:var(--soft)}
+.photo-tall{aspect-ratio:4/5}
+.meter{margin-top:34px;background:var(--kirec);border-radius:16px;padding:22px}
+.meter .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 7.5em;gap:12px;align-items:center;margin-top:12px;font-size:15px}
+.bar{height:14px;background:#d8cfbb;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--toprak);border-radius:8px}
+.meter .row b{text-align:right;white-space:nowrap}
+.kirec{background:var(--kirec)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:56px}
+.strip figure{aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:4px}
+.strip figcaption{position:absolute;left:0;bottom:0;margin:0;padding:10px 14px;background:var(--kirec);color:var(--toprak);font-weight:500;border-top-right-radius:6px}
+.loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--toprak)}
+.loop li{padding:22px 24px 30px 0;border-bottom:1px solid var(--line)}
+.loop li:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line)}
+.loop .n{color:var(--kil)}
+.loop h3{margin:14px 0 6px}
+.loop p{font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{padding:3px 10px;border:1px solid var(--toprak);border-radius:999px;font-size:13px}
+.dark{background:var(--toprak);color:var(--kum)}
+.dark .kicker{border-color:var(--kum)}
+.dark .sum{color:#cfc6b1}
+.modes{display:inline-flex;border:1px solid var(--kum);border-radius:999px;padding:4px;gap:4px}
+.modes button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--kum);font:500 15px 'Schibsted Grotesk',sans-serif;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--kum);color:var(--toprak)}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin:36px 0 18px}
+.ctl .w{display:flex;gap:28px;flex-wrap:wrap}
+.ctl .w b{display:block;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.ctl .w span{font-size:14px;opacity:.85}
+.box{position:relative;background:#352e23;border-radius:16px;padding:clamp(10px,2vw,24px);overflow:hidden}
+.box svg{width:100%;height:auto;display:block}
+.box svg .mv{transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.1,1)}
+.box[data-m=nakliye] .run{opacity:0}
+.box[data-m=calisma] .tir{opacity:0}
+.box[data-m=nakliye] .legs{opacity:0;transform:translateY(-36px)}
+.zones{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.zones li{padding:14px 16px 4px 0;border-top:3px solid var(--c)}
+.zones li+li{padding-left:16px}
+.zones b{display:block;font-size:17px;margin:6px 0 4px;letter-spacing:-.01em}
+.zones p{font-size:14px;opacity:.88;line-height:1.5}
+.ai{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:clamp(56px,7vw,96px);padding-top:28px;border-top:1px solid rgba(226,219,201,.4)}
+.ai h3{margin:10px 0 8px;font-size:21px}
+.ai p{font-size:15.5px;opacity:.92}
+.ai .tag{color:#e9a27f}
+.note{margin-top:28px;padding:16px 20px;border:1px solid rgba(226,219,201,.4);border-radius:12px;font-size:15px;max-width:80ch}
+.wb{display:grid;gap:2px;border-top:1px solid var(--toprak)}
+.wb .r{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.wb .r small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.wb .r b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wb .r.tot{border-bottom:2px solid var(--toprak);font-weight:700}
+.wb .r.tot .bar i{background:var(--kil)}
+.limit{position:relative;height:30px;margin-top:20px}
+.lim-track{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:16px}
+.lim-bar{position:relative;height:22px;background:#d8cfbb;border-radius:6px}
+.lim-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--toprak)}
+.lim-bar s{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--kil)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font:500 13px 'IBM Plex Mono',monospace;color:var(--soft);border-bottom:1px solid var(--toprak)}
+.tbl td:first-child{font-weight:700;white-space:nowrap}
+.plan{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+form.panel{background:var(--kirec);border-radius:16px;padding:24px;display:grid;gap:18px}
+label{font-size:14px;font-weight:500;display:block;margin-bottom:6px}
+input[type=text],input[type=number]{width:100%;min-height:46px;border:1px solid var(--tas);border-radius:10px;background:#fff;padding:0 12px;font:16px 'Schibsted Grotesk',sans-serif;color:var(--toprak)}
+.sl{display:grid;grid-template-columns:9em minmax(0,1fr) 4.6em;gap:10px;align-items:center}
+.sl label{margin:0}
+.sl output{text-align:right;font:14px 'IBM Plex Mono',monospace;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:#d8cfbb;border-radius:4px}
+input[type=range]::-moz-range-track{height:6px;background:#d8cfbb;border-radius:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--toprak);margin-top:-8px;border:3px solid var(--kirec)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--toprak);border:3px solid var(--kirec)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets .btn{min-height:40px;font-size:14px;padding:0 14px}
+.res{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--toprak)}
+.res div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4px 20px;align-items:end;padding:20px 0;border-bottom:1px solid var(--line)}
+.res b{display:block;grid-row:1/3;font-size:clamp(34px,4.2vw,64px);letter-spacing:-.045em;line-height:.95;font-weight:800}
+.res b small{font-size:.42em;letter-spacing:0;margin-left:.12em;font-weight:700}
+.res span{grid-column:2;grid-row:1;font-size:15px}
+.res small.s{grid-column:2;font-size:13px;color:var(--soft)}
+.saved{margin-top:22px}
+.saved ul{list-style:none;margin:10px 0 0;padding:0}
+.saved li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.saved li button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--tas);background:transparent;font:13px 'Schibsted Grotesk',sans-serif;cursor:pointer;color:var(--toprak)}
+.wide{position:relative;overflow:hidden}
+.wide img{width:100%;height:clamp(280px,42vw,560px);object-fit:cover}
+.wide p{position:absolute;left:max(5vw,16px);bottom:24px;background:var(--kirec);padding:12px 16px;border-radius:6px;font-weight:500;max-width:min(90%,560px)}
+.vals{list-style:none;margin:0;padding:0;counter-reset:v;border-top:1px solid var(--toprak)}
+.vals li{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.vals li::before{counter-increment:v;content:counter(v);font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:.8;color:var(--kil)}
+.vals h3{font-size:clamp(21px,2.2vw,28px)}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--toprak)}
+.team article{padding:20px 18px 26px 0}
+.team article+article{padding-left:18px;border-left:1px solid var(--line)}
+.team h3{font-size:21px;margin:10px 0 8px}
+.team p{font-size:15px}
+.road{display:grid;grid-template-columns:1fr 3fr 2fr 1fr;margin-top:40px;border-top:1px solid var(--toprak)}
+.road div{padding:14px 14px 18px 0;border-right:1px solid var(--line)}
+.road div+div{padding-left:14px}
+.road div:last-child{border-right:0}
+.road i{display:block;height:10px;border-radius:5px;background:var(--toprak);margin-bottom:12px}
+.road div:last-child i{background:var(--kil)}
+.road b{display:block;font-size:15px}
+.road span{font-size:14px;color:var(--soft)}
+.refs{columns:2;column-gap:48px;padding:0;margin:0;list-style:none;font-size:15px}
+.refs li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
+.refs a{text-decoration-color:var(--tas)}
+footer{background:var(--toprak);color:var(--kum);overflow:hidden}
+footer .giant{color:var(--kum);padding-top:24px;margin-bottom:0;padding-bottom:.04em}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:40px max(5vw,16px) 28px;font-size:14px;border-bottom:1px solid rgba(226,219,201,.3)}
+footer .cols a{color:var(--kum)}
+footer h4{margin:0 0 8px;font:500 13px 'IBM Plex Mono',monospace;opacity:.75}
+@media(max-width:980px){.ai{grid-template-columns:repeat(2,minmax(0,1fr))}.zones{grid-template-columns:repeat(3,minmax(0,1fr))}.zones li,.zones li+li{padding:14px 16px 10px 0}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.team article,.team article+article{padding-left:0;border-left:0}.team article:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li,.loop li:not(:nth-child(3n+1)){padding-left:0;border-left:0}.loop li:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}}
+@media(max-width:760px){.split,.plan,.hero .meta{grid-template-columns:minmax(0,1fr)}.hero .figs{justify-content:flex-start}.strip{grid-template-columns:minmax(0,1fr)}.refs{columns:1}footer .cols{grid-template-columns:minmax(0,1fr)}.top nav{gap:16px}.photo-tall{aspect-ratio:4/3}.vals li{grid-template-columns:3em minmax(0,1fr)}.vals li p{grid-column:2}.wb .r,.lim-track{grid-template-columns:minmax(0,1fr) 4.5em}.wb .r .bar,.lim-bar{grid-column:1/-1;grid-row:2}.lim-track>span:first-child{display:none}.road{grid-template-columns:minmax(0,1fr)}.road div,.road div+div{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:2px 0}.tbl td:first-child{white-space:normal}}
+@media(max-width:520px){.ai,.team,.loop,.zones{grid-template-columns:minmax(0,1fr)}.team article,.loop li{padding-left:0!important;border-left:0!important}.stats{grid-template-columns:minmax(0,1fr)}.stats div:nth-child(odd){border-right:0}.stats div:nth-child(even){padding-left:0}.top .wrap{flex-wrap:wrap;gap:4px 16px}.top nav{width:100%;margin:0}.meter .row{grid-template-columns:minmax(0,1fr) auto}.meter .bar{grid-column:1/-1;grid-row:2}.res div{grid-template-columns:minmax(0,1fr)}.res b,.res span,.res small.s{grid-column:1;grid-row:auto}.sl{grid-template-columns:minmax(0,1fr) 4.6em}.sl input{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.giant span{animation:none}.box svg .mv{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#basla" aria-label="hurdacı ana sayfa">hurdacı.</a>
+    <nav aria-label="Bölümler">
+      <a href="#sorun">Sorun</a><a href="#akis">Akış</a><a href="#konteyner">Konteyner</a><a href="#agirlik">Ağırlık</a><a href="#planla">Saha planı</a><a href="#ozgun">Özgün değer</a><a href="#ekip">Ekip</a><a href="#kaynaklar">Kaynaklar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="basla">
+  <section class="hero" aria-label="Giriş">
+    <img src="img/hero.jpg" alt="Yıkım sahasında beton yığını ve ekskavatör" fetchpriority="high">
+    <div class="meta">
+      <p>Tek bir 40 ft konteynere sığan, asbest kontrollü, her mevsim çalışan modüler enkaz ayrıştırma istasyonu.</p>
+      <div class="figs">
+        <div><b>25–30 t</b><span>saatte enkaz</span></div>
+        <div><b>15 dk</b><span>kurulumdan üretime</span></div>
+        <div><b>3</b><span>agrega fraksiyonu</span></div>
+      </div>
+    </div>
+    <div>
+      <h1 class="giant" aria-label="hurdacı."><span>hurdacı.</span></h1>
+      <div class="foot mono"><span>Disiplinler arası mühendislik projesi · Mersin Üniversitesi</span><span>2026–2027 Güz</span></div>
+    </div>
+  </section>
+
+  <section class="band" id="sorun" aria-labelledby="sorun-b">
+    <div class="wrap">
+      <div class="kicker mono"><span>01 — SORUN</span><span>6 Şubat 2023 sonrası</span></div>
+      <div class="split">
+        <div>
+          <h2 id="sorun-b">Enkaz kaldırıldı. Ayrıştırılmadı.</h2>
+          <p class="lead" style="margin-top:24px">Depremlerden sonra yıkılan binaların enkazı hızla şehirlerden çıkarıldı ve geçici depolama sahalarına döküldü. Büyük bölümü hâlâ orada, karışık hâlde ve içindeki asbestle birlikte bekliyor. Kurulan sabit tesisler büyük, pahalı ve enkazın bulunduğu yere uzak.</p>
+          <div class="stats">
+            <div><b>101 <em>mn</em></b><span>ton enkaz, Bakanlık tahmini</span><a href="https://www.sozcu.com.tr/son-dakika-deprem-enkazinda-geri-donusturulecek-malzeme-25-milyon-ton-wp7629393">Sözcü / DHA</a></div>
+            <div><b>~200 <em>mn</em></b><span>ton enkaz, UNDP tahmini</span><a href="https://www.ekonomigazetesi.com/gundem/200-milyon-ton-enkaz-geri-donusum-icin-bekliyor-26397">Ekonomi Gazetesi</a></div>
+            <div><b>44</b><span>geçici depolama sahası, Hatay ve Kahramanmaraş</span><a href="https://www.undp.org/tr/node/479111">UNDP, 2024</a></div>
+            <div><b>%90</b><span>bina enkazında geri dönüştürülebilecek üst oran</span><a href="https://www.undp.org/tr/node/414036">UNDP, 2023</a></div>
+          </div>
+        </div>
+        <figure>
+          <div class="photo-tall"><img src="img/yikim.jpg" alt="Vinç kepçesiyle yıkılan çok katlı beton bina"></div>
+          <figcaption>Yıkım tek seferde çok büyük miktarda karışık malzeme üretir: beton, tuğla, demir, ahşap, plastik ve bazen eternit.</figcaption>
+          <div class="meter" role="img" aria-label="Tek sabit tesisin yıllık kapasitesi yaklaşık 1 milyon ton; enkaz en az 100 milyon ton">
+            <strong>Ölçek sorunu</strong>
+            <div class="row"><span>Enkaz (en az)</span><div class="bar"><i style="width:100%"></i></div><b>100 mn t</b></div>
+            <div class="row"><span>Bir tesis / yıl</span><div class="bar"><i style="width:1%;background:var(--kil)"></i></div><b>~1 mn t</b></div>
+            <p class="sum" style="margin-top:12px">Hatay'daki model tesis saatte 500 ton işliyor, yıllık kapasitesi 1 milyon tonun biraz üzerinde (<a href="https://www.ekonomigazetesi.com/kose-yazisi/deprem-molozu-geri-donusume-tesvik-56661">Ekonomi Gazetesi</a>). Enkazı tesise taşımak yerine ayrıştırmayı enkazın yanına götürmek gerekiyor.</p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band kirec" id="akis" aria-labelledby="akis-b">
+    <div class="wrap">
+      <div class="kicker mono"><span>02 — AKIŞ</span><span>Tırdan indikten sonra altı aşama</span></div>
+      <h2 id="akis-b" style="max-width:12ch;margin-bottom:40px">Enkazdan agregaya.</h2>
+      <div class="strip">
+        <figure><img src="img/enkaz.jpg" alt="Kırık beton ve tuğla parçalarından oluşan karışık enkaz"><figcaption>Girdi: &lt;300 mm ön kırılmış enkaz</figcaption></figure>
+        <figure><img src="img/demir.jpg" alt="Kangal hâlinde paslı inşaat demiri"><figcaption>Ayrılan: demir, plastik, ahşap</figcaption></figure>
+        <figure><img src="img/agrega.jpg" alt="Konveyör bantların yanında kum ve çakıl yığınları"><figcaption>Çıktı: 0–5 · 5–15 · 15–40 mm</figcaption></figure>
+      </div>
+      <ol class="loop" id="loop"></ol>
+    </div>
+  </section>
+
+  <section class="band dark" id="konteyner" aria-labelledby="kon-b">
+    <div class="wrap">
+      <div class="kicker mono"><span>03 — KONTEYNER</span><span>40 ft High Cube · 12,03 × 2,35 × 2,69 m</span></div>
+      <div class="split" style="align-items:end">
+        <h2 id="kon-b">Tırla gelir, açılır, çalışır.</h2>
+        <p class="lead">Ekipmanlar dikey yığılmaz, 12 metre boyunca Z tipi kademeli bir akışla dizilir. Ana bant şasinin içine gömülerek 30–40 cm yükseklik kazanılır. Taşırken her şey konteynerin içine katlanır.</p>
+      </div>
+      <div class="ctl">
+        <div class="modes" role="group" aria-label="Konteyner durumu">
+          <button type="button" id="m-nak" aria-pressed="false">Nakliye</button>
+          <button type="button" id="m-cal" aria-pressed="true">Çalışma</button>
+        </div>
+        <div class="w" aria-live="polite">
+          <div><b id="k-w">~29 t</b><span id="k-wl">çalışma ağırlığı</span></div>
+          <div><b id="k-s">20 × 10 m</b><span id="k-sl">en küçük operasyon alanı</span></div>
+        </div>
+      </div>
+      <div class="box" id="box" data-m="calisma">
+        <svg viewBox="0 0 1240 430" role="img" aria-labelledby="svgt"><title id="svgt">Konteynerin boyuna kesiti: beş bölge; çalışma durumunda bunker, ayaklar ve stoklama bantları açık</title>
+          <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#E2DBC9" stroke-width="1.2" opacity=".35"/></pattern></defs>
+          <line x1="0" y1="392" x2="1240" y2="392" stroke="#8C8577" stroke-width="2"/>
+          <g class="mv tir"><rect x="40" y="322" width="1010" height="18" fill="#8C8577"/><circle cx="760" cy="370" r="20" fill="#2F2920" stroke="#8C8577" stroke-width="4"/><circle cx="830" cy="370" r="20" fill="#2F2920" stroke="#8C8577" stroke-width="4"/><circle cx="900" cy="370" r="20" fill="#2F2920" stroke="#8C8577" stroke-width="4"/><rect x="1050" y="236" width="150" height="120" rx="10" fill="#8C8577"/><circle cx="1130" cy="370" r="20" fill="#2F2920" stroke="#8C8577" stroke-width="4"/><rect x="1160" y="254" width="28" height="38" fill="#352e23"/></g>
+          <g class="mv legs"><rect x="66" y="320" width="16" height="72" fill="#8C8577"/><rect x="1000" y="320" width="16" height="72" fill="#8C8577"/><rect x="58" y="386" width="32" height="6" fill="#E2DBC9"/><rect x="992" y="386" width="32" height="6" fill="#E2DBC9"/></g>
+          <g class="mv run">
+            <polygon points="225,104 175,30 470,30 452,104" fill="#B5532A" opacity=".9"/>
+            <polygon points="225,104 175,30 470,30 452,104" fill="url(#hatch)"/>
+            <line x1="40" y1="96" x2="1040" y2="96" stroke="#E2DBC9" stroke-width="3" stroke-dasharray="1 0"/>
+            <rect x="282" y="322" width="44" height="40" fill="#E2DBC9"/><rect x="290" y="330" width="28" height="24" fill="none" stroke="#3E3628" stroke-width="2"/>
+            <line x1="1012" y1="170" x2="1200" y2="300" stroke="#E2DBC9" stroke-width="7" stroke-linecap="round"/>
+            <line x1="1012" y1="220" x2="1150" y2="330" stroke="#E2DBC9" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+            <line x1="1012" y1="270" x2="1095" y2="345" stroke="#E2DBC9" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+            <polygon points="1170,392 1205,318 1238,392" fill="#CFC6B1"/><polygon points="1118,392 1150,340 1182,392" fill="#B8AE98"/><polygon points="1068,392 1095,356 1122,392" fill="#A39882"/>
+          </g>
+          <g class="mv tir"><line x1="856" y1="122" x2="990" y2="122" stroke="#E2DBC9" stroke-width="6" stroke-linecap="round"/><line x1="856" y1="134" x2="990" y2="134" stroke="#E2DBC9" stroke-width="6" stroke-linecap="round" opacity=".7"/><line x1="856" y1="146" x2="990" y2="146" stroke="#E2DBC9" stroke-width="6" stroke-linecap="round" opacity=".5"/></g>
+          <rect x="40" y="104" width="962" height="216" fill="none" stroke="#E2DBC9" stroke-width="3"/>
+          <rect x="43" y="107" width="157" height="210" fill="#2F2920"/>
+          <rect x="203" y="107" width="237" height="210" fill="#B5532A" opacity=".35"/>
+          <rect x="443" y="107" width="197" height="210" fill="#8C8577" opacity=".45"/>
+          <rect x="643" y="107" width="197" height="210" fill="#E2DBC9" opacity=".18"/>
+          <rect x="843" y="107" width="156" height="210" fill="#CFC6B1" opacity=".3"/>
+          <rect x="60" y="92" width="380" height="10" fill="#8C8577"/>
+          <line x1="203" y1="104" x2="203" y2="320" stroke="#E2DBC9" stroke-width="2"/><line x1="443" y1="104" x2="443" y2="320" stroke="#E2DBC9" stroke-width="2"/><line x1="643" y1="104" x2="643" y2="320" stroke="#E2DBC9" stroke-width="2"/><line x1="843" y1="104" x2="843" y2="320" stroke="#E2DBC9" stroke-width="2"/>
+          <path d="M210 300 L 990 300" stroke="#E2DBC9" stroke-width="5" stroke-dasharray="16 10"/>
+          <g fill="#E2DBC9" font-family="Schibsted Grotesk,system-ui,sans-serif" font-weight="800" font-size="64" text-anchor="middle"><text x="121" y="232">1</text><text x="321" y="232">2</text><text x="541" y="232">3</text><text x="741" y="232">4</text><text x="921" y="232">5</text></g>
+        </svg>
+      </div>
+      <ol class="zones" id="zones"></ol>
+      <div class="ai">
+        <div><span class="mono tag">Yapay zekâ</span><h3>Kırmadan önce yakala</h3><p>Besleme bandındaki RGB kamera ve YOLO modeli oluklu eternit gibi kaçak asbestli parçaları tespit eder. Parça kırıcıya girmeden çift katlı Big-Bag karantinasına ayrılır, üstüne sabitleyici püskürtülür.</p></div>
+        <div><span class="mono tag">Toz ve lif</span><h3>Negatif basınçlı kabin</h3><p>Kırıcı, siklon ve HEPA H14 filtreli kapalı bir kabinde çalışır. 10 mikron altı yüzey aktif katkılı kuru sis tozu çamurlaştırmadan çöktürür; nem %85'i geçince kendiliğinden kapanır.</p></div>
+        <div><span class="mono tag">SCADA / IoT</span><h3>Uzaktan izleme</h3><p>Tüm motor ve sensör verileri tek arayüzde. VFD tork ve sıkışma koruması, kestirimci bakım uyarıları ve 10–15 m mesafeden kablosuz kumanda.</p></div>
+        <div><span class="mono tag">Hibrit güç</span><h3>Sessiz kurulum</h3><p>Çatıdaki esnek ETFE paneller ve LiFePO₄ batarya, kameraları, SCADA'yı ve jeneratörsüz hidrolik kurulumu besler. Kırıcıyı 100–120 kVA dizel jeneratör çalıştırır.</p></div>
+      </div>
+      <p class="note">Asbest konusunda gerçekçi olmak gerekiyor: yoğun ve gevşek asbest içeren yapılarda uzmanların elle sökümü esastır. Bu istasyon, eski binalardan kaçan eternit ve yalıtım parçalarına karşı ikinci bir koruma kalkanıdır.</p>
+    </div>
+  </section>
+
+  <section class="band" id="agirlik" aria-labelledby="agi-b">
+    <div class="wrap">
+      <div class="kicker mono"><span>04 — AĞIRLIK BÜTÇESİ</span><span>Özel nakliye izni gerekmeden</span></div>
+      <div class="split" style="align-items:end;margin-bottom:36px">
+        <h2 id="agi-b">23 ton. Sınır 25,5.</h2>
+        <p class="lead">Standart 5 dingilli bir tırın yasal net yük sınırı 25,5–26 ton. Nakliyede su ve yakıt tankları boş tutulur; %10 imalat toleransıyla bile kuru ağırlık sınırın altında kalır.</p>
+      </div>
+      <div class="wb" id="wb"></div>
+      <div class="lim-track" style="margin-top:28px" role="img" aria-label="Toleranslı kuru ağırlık 25,3 ton, yasal net yük sınırı 25,5 ton">
+        <span class="sum">Toleranslı kuru ağırlık ve yasal sınır</span>
+        <div class="lim-bar"><i style="width:84.3%"></i><s style="left:85%"></s></div>
+        <b style="text-align:right;white-space:nowrap">~25,3 t</b>
+      </div>
+      <p class="sum" style="margin-top:12px">Koyu çubuk: %10 toleranslı kuru ağırlık. Kil rengi çizgi: 25,5 ton yasal net yük sınırı (ölçek 0–30 ton). Sahada dolu tanklar ve aktif molozla çalışma ağırlığı ~29 ton olur; ayak başına 7,25 ton statik yük, 1,5 titreşim katsayısıyla her ayak en az 11–12 ton taşıyacak şekilde boyutlandırılır.</p>
+    </div>
+  </section>
+
+  <section class="band kirec" id="parametreler" aria-labelledby="par-b">
+    <div class="wrap">
+      <div class="kicker mono"><span>05 — TEKNİK PARAMETRELER</span><span>Tasarım sabitleri</span></div>
+      <h2 id="par-b" style="font-size:clamp(34px,4.6vw,64px);margin-bottom:32px">Sayılarla istasyon.</h2>
+      <table class="tbl">
+        <thead><tr><th>Parametre</th><th>Tasarım değeri</th></tr></thead>
+        <tbody id="spec"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" id="planla" aria-labelledby="pla-b">
+    <div class="wrap">
+      <div class="kicker mono"><span>06 — SAHA PLANI</span><span>Senaryolar bu tarayıcıda saklanır</span></div>
+      <h2 id="pla-b" style="max-width:15ch;margin-bottom:36px">Kaç ünite, kaç gün?</h2>
+      <div class="plan">
+        <form class="panel" id="pf" autocomplete="off">
+          <div><label for="p-ad">Senaryo adı</label><input type="text" id="p-ad" maxlength="40" value="Kentsel dönüşüm bloğu"></div>
+          <div><label for="p-ton">Enkaz miktarı (ton)</label><input type="number" id="p-ton" min="0" step="any" value="12000"></div>
+          <div class="presets" aria-label="Hazır miktarlar">
+            <button class="btn" type="button" data-t="4000">Hatay tesisinin bir günü · 4.000 t</button>
+            <button class="btn" type="button" data-t="1000000">~1 mn t</button>
+          </div>
+          <div class="sl"><label for="p-u">Ünite sayısı</label><input type="range" id="p-u" min="1" max="4" value="2"><output id="o-u" for="p-u"></output></div>
+          <div class="sl"><label for="p-c">Ünite kapasitesi</label><input type="range" id="p-c" min="25" max="30" value="30"><output id="o-c" for="p-c"></output></div>
+          <div class="sl"><label for="p-h">Günlük çalışma</label><input type="range" id="p-h" min="4" max="20" value="8"><output id="o-h" for="p-h"></output></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn solid" type="submit">Senaryoyu kaydet</button><button class="btn" type="button" id="p-reset">Sıfırla</button></div>
+          <p class="sum">Kapasite ve kamyon değerleri teknik özetten: ünite başına 25–30 t/saat, günde ~240 ton için 12–15 hafriyat kamyonu.</p>
+        </form>
+        <div>
+          <div class="res">
+            <div><b id="r-gun"></b><span>iş günü</span><small class="s" id="r-gun-s"></small></div>
+            <div><b id="r-cap"></b><span>toplam kapasite</span><small class="s" id="r-cap-s"></small></div>
+            <div><b id="r-kam"></b><span>hafriyat kamyonu</span><small class="s">16–20 ton yükle</small></div>
+          </div>
+          <div class="saved">
+            <strong>Kayıtlı senaryolar</strong>
+            <ul id="list"></ul>
+            <p class="sum" id="empty" style="margin-top:8px">Henüz kayıt yok. Değerleri ayarlayıp "Senaryoyu kaydet"e basın.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <figure class="wide">
+    <img src="img/tesis.jpg" alt="Konveyör bantlı sabit eleme ve ayırma tesisi">
+    <p>Sabit tesis: büyük, pahalı, enkaza uzak. hurdacı. aynı işi tek tırla sahaya getirir; 3–4 ünite yan yana kurulunca kapasite 100 t/saati aşar.</p>
+  </figure>
+
+  <section class="band kirec" id="ozgun" aria-labelledby="ozg-b">
+    <div class="wrap">
+      <div class="kicker mono"><span>07 — ÖZGÜN DEĞER</span><span>Beş inovasyon noktası</span></div>
+      <h2 id="ozg-b" style="margin-bottom:36px">Neden farklı?</h2>
+      <ol class="vals">
+        <li><h3>Tak-çalıştır modülerlik</h3><p>Özel ağır nakliye gerektirmeden 25 ton sınırında taşınır, dört hidrolik ayakla kendini teraziye alır, 15 dakikada üretime geçer.</p></li>
+        <li><h3>Kırma öncesi yapay zekâ ile asbest karantinası</h3><p>YOLO tehlikeli parçayı kırıcıya girmeden ayırır; sabitleyici ve HEPA H14 vakumlu kabin lif sızıntısını önler.</p></li>
+        <li><h3>Akıllı kuru sis</h3><p>Yüzey aktif katkılı sis, malzemeyi çamurlaştırmadan tozu ve lifleri çöktürür; ortam nemine göre kendini kapatır.</p></li>
+        <li><h3>Her mevsim çalışma, sıfır atık su</h3><p>Teleskopik bant kapakları, tıkanmayan poliüretan elekler, sızdırmaz taban tavası ve kapalı devre koagülasyon-flokülasyon arıtma.</p></li>
+        <li><h3>Hibrit destekli SCADA/IoT güvenliği</h3><p>VFD tork ve sıkışma koruması, güneş ve batarya destekli kesintisiz izleme, kablosuz uzaktan yönetim, kestirimci bakım.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="ekip" aria-labelledby="ekip-b">
+    <div class="wrap">
+      <div class="kicker mono"><span>08 — EKİP</span><span>Disiplinler arası görev dağılımı</span></div>
+      <h2 id="ekip-b" style="margin-bottom:40px">Beş disiplin, bir konteyner.</h2>
+      <div class="team">
+        <article><span class="mono">Makine</span><h3>Gövde ve kinematik</h3><p>3B CAD montaj ve katlanma, ağırlık merkezi ve tonaj bütçesi, bant ve motor hesapları, jeneratör ve hidrolik güç, ayak burkulma analizi, titreşim izolasyonu.</p></article>
+        <article><span class="mono">İnşaat</span><h3>Agrega ve zemin</h3><p>Elek analizi, yol alt temeli ve dolgu standart uygunluğu, ayak pabuçları için zemin taşıma gücü, saha atık kütle dengesi.</p></article>
+        <article><span class="mono">Bilgisayar</span><h3>Görme, kontrol, izleme</h3><p>Besleme bandında asbest ve yabancı madde tespiti (YOLO), otomatik terazi ve sensör kontrolü, E-Stop ve interlock mantığı, SCADA/IoT arayüzü, kestirimci bakım.</p></article>
+        <article><span class="mono">Kimya</span><h3>Toz ve su</h3><p>Yüzey aktif katkılı kuru sis formülü, asbest sabitleyici reçetesi, kapalı devre koagülasyon-flokülasyon su arıtma hesabı.</p></article>
+        <article><span class="mono">Malzeme</span><h3>Aşınma ve geri kazanım</h3><p>Hardox ve UHMW-PE astarların aşınma analizi, poliüretan elek panelleri, ayrılan plastik ve ahşabın WPC kompozite dönüşümü.</p></article>
+      </div>
+      <div class="road" aria-label="Uygulama yol haritası, haftalara göre">
+        <div><i></i><b>Faz 1 · 1. hafta</b><span>Ortak tasarım sabitleri kilitlenir</span></div>
+        <div><i></i><b>Faz 2 · 2–4. haftalar</b><span>Bölümlerin paralel hesapları ve 3B tasarımları</span></div>
+        <div><i></i><b>Faz 3 · 5–6. haftalar</b><span>Çakışma ve katlanma doğrulaması, maliyet, fizibilite</span></div>
+        <div><i></i><b>Faz 4 · son hafta</b><span>Rapor ve final sunumu</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band kirec" id="kaynaklar" aria-labelledby="kay-b">
+    <div class="wrap">
+      <div class="kicker mono"><span>09 — KAYNAKLAR</span><span>Sorun bölümündeki rakamların kaynağı</span></div>
+      <h2 id="kay-b" style="font-size:clamp(32px,4vw,52px);margin-bottom:28px">Kaynaklar</h2>
+      <ul class="refs">
+        <li><a href="https://www.sozcu.com.tr/son-dakika-deprem-enkazinda-geri-donusturulecek-malzeme-25-milyon-ton-wp7629393">Sözcü / DHA — Bakanlığın 101 milyon ton enkaz tahmini</a></li>
+        <li><a href="https://www.ekonomigazetesi.com/gundem/200-milyon-ton-enkaz-geri-donusum-icin-bekliyor-26397">Ekonomi Gazetesi — UNDP'nin 200 milyon ton tahmini</a></li>
+        <li><a href="https://www.undp.org/tr/node/479111">UNDP Türkiye, 2024 — Model tesisler ve geçici depolama sahaları</a></li>
+        <li><a href="https://www.undp.org/tr/node/414036">UNDP Türkiye, 2023 — Enkazın %90'a varan kısmı geri dönüştürülebilir</a></li>
+        <li><a href="https://www.undp.org/tr/node/506161">UNDP Türkiye, 2025 — Hatay model tesisi, saatte 500 ton</a></li>
+        <li><a href="https://www.ekonomigazetesi.com/kose-yazisi/deprem-molozu-geri-donusume-tesvik-56661">Ekonomi Gazetesi — Tesisin yıllık kapasitesi</a></li>
+        <li><a href="https://www.trthaber.com/foto-galeri/deprem-enkazindan-ayristirilan-malzemeler-geri-donusume-kazandiriliyor/69840.html">TRT Haber / AA — Günlük 4 bin ton ayrıştırma</a></li>
+        <li>Ekip teknik özeti — Modüler Konteyner Tipi Akıllı Enkaz Ayrıştırma ve Geri Dönüşüm İstasyonu (konteyner, akış, ağırlık ve parametre bölümleri)</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="cols">
+    <div><h4>PROJE</h4><p>hurdacı. — Modüler Konteyner Tipi Akıllı Enkaz Ayrıştırma ve Geri Dönüşüm İstasyonu. Disiplinler arası mühendislik projesi, Mersin Üniversitesi, 2026–2027 Güz.</p></div>
+    <div><h4>FOTOĞRAFLAR</h4><p>Unsplash Lisansı ile: <a href="https://unsplash.com/photos/a-pile-of-rubble-next-to-a-yellow-excavator-wUQ9kBoaRsk">Marek Studzinski</a>, <a href="https://unsplash.com/photos/crane-bull-dozing-a-white-concrete-multi-storey-building-00uxAyh6T5Q">Markus Spiske</a>, <a href="https://unsplash.com/photos/pile-of-broken-concrete-and-rubble-gR4ebUV9be8">Alberto Lung</a>, <a href="https://unsplash.com/photos/bundled-rusty-steel-rebar-for-construction-XRuBqN8o7Pg">Zoshua Colah</a>, <a href="https://unsplash.com/photos/large-sand-and-gravel-piles-with-industrial-conveyors-HkxPrTZGEl8">Valentin</a>, <a href="https://unsplash.com/photos/industrial-machinery-with-conveyor-belts-and-piles-of-material-LYaghnhKt5s">Martin Baron</a>. Kum-toprak tonlarına çevrilmiştir.</p></div>
+    <div><h4>KİMLİK</h4><p>Schibsted Grotesk ve IBM Plex Mono (açık lisans). Kum #E2DBC9 · Toprak #3E3628 · Kil #B5532A.</p></div>
+  </div>
+  <p class="giant" aria-hidden="true">hurdacı.</p>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n, d = 0) => n.toLocaleString('tr-TR', {maximumFractionDigits: d});
+const big = n => n >= 1e6 ? fmt(n/1e6, 1) + ' mn' : n >= 1e4 ? fmt(n/1e3) + ' bin' : fmt(Math.round(n));
+
+const steps = [
+  ['Kurulum ve terazi', '0–15. dakika. Dört teleskopik hidrolik ayak iner, inklinometre konteyneri engebeli zeminde sıfır eğime getirir. Yan kapaklar saçak olur; yağmurda bantlara polikarbon kapak ve PVC perde çekilir.', ['Makine','Bilgisayar']],
+  ['Besleme ve asbest karantinası', 'Ekskavatörle 300 mm altına kırılan enkaz, 55–65° eğimli Hardox/UHMW-PE astarlı bunkere dökülür. Titreşimli ızgara 40 mm altını kırıcıya sokmadan eler. Kamera ve YOLO, asbestli parçayı Big-Bag karantinasına ayırır.', ['Bilgisayar','Kimya','Malzeme']],
+  ['Negatif basınçlı kırma', 'Moloz, ses izoleli ve HEPA H14 filtreli kapalı kabindeki çeneli kırıcıya girer. Kırıcı ağzındaki nozullar yüzey aktif katkılı kuru sis püskürtür; nem %85\'i geçince sisleme kapanır.', ['Makine','Kimya']],
+  ['Demir ve hafif atık', 'Darbe dayanımlı ana bantta mıknatıs inşaat demirini hurda oluğuna çeker. Döküş noktasında 15–25 m/s çapraz hava bıçağı plastik, köpük ve ahşabı kafesli hazneye savurur; ağır agrega aşağı düşer.', ['Makine']],
+  ['Eleme ve stoklama', 'Islakta tıkanmayan 3 katlı poliüretan elek agregayı 0–5, 5–15 ve 15–40 mm sınıflarına ayırır. Katlanır bantlar her sınıfı ayrı yığına taşır.', ['İnşaat','Makine','Malzeme']],
+  ['Kapalı devre su', 'Konteyner tabanındaki 10–15 cm sızdırmaz tavada biriken yağmur ve proses suyu koagülasyon-flokülasyon tankında arıtılıp sisteme geri döner.', ['Kimya']]
+];
+$('#loop').innerHTML = steps.map((s,i) => `<li><span class="mono n">${String(i+1).padStart(2,'0')} / 06</span><h3>${s[0]}</h3><p>${s[1]}</p><div class="tags">${s[2].map(t => `<span>${t}</span>`).join('')}</div></li>`).join('');
+
+const zones = [
+  ['#6b6154','0,0–2,0 m','Güç ve kontrol odası','100–120 kVA dizel jeneratör, hidrolik güç ünitesi, VFD panosu, su tankı. Çelik duvarla tozdan izole.'],
+  ['#B5532A','2,0–5,0 m','Bunker, ızgara, yapay zekâ kamerası','Katlanır bunker duvarları, titreşimli ızgara besleyici, YOLO kamerası ve Big-Bag karantina çıkışı.'],
+  ['#8C8577','5,0–7,5 m','Çeneli kırıcı ve negatif basınç kabini','1,3–1,5 m genişlikte kırıcı, yanlarda bakım geçişi, kuru sis nozulları, siklon ve HEPA H14.'],
+  ['#E2DBC9','7,5–10,0 m','Ana bant, mıknatıs, hava bıçağı','Şasiye gömülü EP bant, üstte mıknatıs, döküş noktasında hava bıçağı ve hafif atık kafesi.'],
+  ['#CFC6B1','10,0–12,0 m','Elek ve stoklama bantları','3 katlı poliüretan elek ve taşımada 180° katlanıp kilitlenen 3 stoklama bandı.']
+];
+$('#zones').innerHTML = zones.map((z,i) => `<li style="--c:${z[0]}"><span class="mono">${i+1} · ${z[1]}</span><b>${z[2]}</b><p>${z[3]}</p></li>`).join('');
+
+const modeData = {
+  nakliye: ['~25,3 t', 'kuru ağırlık, %10 toleransla', '12,03 m', 'tek tırla, özel izin gerekmez'],
+  calisma: ['~29 t', 'çalışma ağırlığı', '20 × 10 m', 'en küçük operasyon alanı']
+};
+const setMode = m => {
+  $('#box').dataset.m = m;
+  $('#m-nak').setAttribute('aria-pressed', m === 'nakliye');
+  $('#m-cal').setAttribute('aria-pressed', m === 'calisma');
+  const d = modeData[m];
+  $('#k-w').textContent = d[0]; $('#k-wl').textContent = d[1]; $('#k-s').textContent = d[2]; $('#k-sl').textContent = d[3];
+};
+$('#m-nak').addEventListener('click', () => setMode('nakliye'));
+$('#m-cal').addEventListener('click', () => setMode('calisma'));
+
+const weights = [
+  ['Konteyner gövdesi ve alt şasi','40 ft HC kasa, güçlendirilmiş şasi, yan kapaklar, monoray',5.5],
+  ['Kompakt çeneli kırıcı','500×300 veya 600×400 mm ağız, 35–45 kW motor',5.5],
+  ['Konveyör bantlar (4 adet)','Ana bant ve 3 katlanır stoklama bandı',2.4],
+  ['Besleme bunkeri ve ızgara','Astarlı katlanır bunker, titreşimli besleyici',1.8],
+  ['Güç odası','Ses izoleli jeneratör ve VFD panosu',1.8],
+  ['Kompakt titreşimli elek','3 katlı poliüretan, yaylar ve vibro-motorlar',1.6],
+  ['Teleskopik ayaklar ve hidrolik','4 kilit valfli ayak, HPU, açma pistonları',1.5],
+  ['Asbest kabini, HEPA, kuru sis','Kabin, vakum fanı, filtre, pompalar, boş tanklar',1.2],
+  ['Mıknatıs ve hava ayırıcı','Overband mıknatıs, hava bıçağı fanı ve kafes',1.0],
+  ['Diğer','Sensörler, kameralar, kafesler, perdeler, kablolama, güneş panelleri',0.7]
+];
+const total = weights.reduce((a,w) => a + w[2], 0);
+const f1 = n => n.toLocaleString('tr-TR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+$('#wb').innerHTML = weights.map(w => `<div class="r"><span>${w[0]}<small>${w[1]}</small></span><div class="bar"><i style="width:${(w[2]/5.5*100).toFixed(1)}%"></i></div><b>${f1(w[2])} t</b></div>`).join('') +
+  `<div class="r tot"><span>Toplam kuru ağırlık<small>Nakliye durumu, tanklar boş</small></span><div class="bar"><i style="width:100%"></i></div><b>${f1(total)} t</b></div>`;
+
+const spec = [
+  ['Konteyner ve kapasite','40 ft High Cube (12,03 × 2,35 × 2,69 m) · 25–30 t/saat'],
+  ['Giriş boyutu ve kırıcı','Maks. 300–400 mm · tek mafsallı çeneli kırıcı, 35–45 kW, Bond Wi ≈ 10–14 kWh/t'],
+  ['Konveyör bant','EP400/3–EP500/4 (DIN 22102 X/Y) · 500–650 mm · 1,0–1,6 m/s (hava bıçağı öncesi 1,5–1,8 m/s)'],
+  ['Bant eğimi','Düz bant 16°–18° · çavuş (chevron) bant 22°–25°'],
+  ['Ayrıştırma','Çapraz akışlı hava bıçağı 15–25 m/s · 3 katlı poliüretan elek (3G–5G, ω/ωn > 3)'],
+  ['Çıkış ürünleri','0–5 mm ince kum · 5–15 mm mıcır · 15–40 mm kaba agrega'],
+  ['Asbest ve toz','Negatif basınç, siklon, HEPA H14 (Bag-In/Bag-Out) · yüzey aktif katkılı kuru sis (<10 mikron)'],
+  ['Güç','Anlık 70–85 kW yük · 100–120 kVA ses izoleli dizel jeneratör'],
+  ['Yardımcı güneş','10–12 × 550 W esnek ETFE panel (~4,5–5 kW) · LiFePO₄ batarya (1–2 kW SCADA ve sensör yükü)'],
+  ['Güvenlik ve bakım','IP65/IP66 · 4 köşe E-Stop · manyetik interlock · 10–15 m kablosuz kumanda · tavan boyu monoray ve caraskal']
+];
+$('#spec').innerHTML = spec.map(s => `<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join('');
+
+const KEY = 'hurdaci.senaryolar';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+const store = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch { return false; } };
+const DEF = {ad:'Kentsel dönüşüm bloğu', ton:12000, u:2, c:30, h:8};
+const read = () => ({ad: $('#p-ad').value.trim() || 'Adsız senaryo', ton: Math.max(0, +$('#p-ton').value || 0), u: +$('#p-u').value, c: +$('#p-c').value, h: +$('#p-h').value});
+const write = s => { $('#p-ad').value = s.ad; $('#p-ton').value = s.ton; $('#p-u').value = s.u; $('#p-c').value = s.c; $('#p-h').value = s.h; calc(); };
+const result = s => { const cap = s.u * s.c, daily = cap * s.h; return {cap, daily, days: daily ? s.ton / daily : 0}; };
+function calc() {
+  const s = read(), r = result(s);
+  $('#o-u').textContent = s.u + ' ünite';
+  $('#o-c').textContent = s.c + ' t/sa';
+  $('#o-h').textContent = s.h + ' saat';
+  $('#r-gun').textContent = r.days < 10 ? fmt(r.days, 1) : big(Math.ceil(r.days));
+  $('#r-gun-s').textContent = `${fmt(Math.round(r.daily))} ton/gün işlenir`;
+  $('#r-cap').innerHTML = `${r.cap}<small>t/sa</small>`;
+  $('#r-cap-s').textContent = s.u > 1 ? `${s.u} ünite paralel; biri bakımdayken diğerleri çalışır` : 'Tek ünite';
+  $('#r-kam').textContent = `${big(Math.ceil(s.ton/20))}–${big(Math.ceil(s.ton/16))}`;
+}
+const list = () => {
+  const a = load();
+  $('#empty').style.display = a.length ? 'none' : 'block';
+  $('#list').innerHTML = a.map((s,i) => { const r = result(s); return `<li><span><b>${esc(s.ad)}</b> · ${esc(big(s.ton))} t · ${esc(s.u)} ünite · ${esc(fmt(r.days,1))} gün</span><button type="button" data-open="${i}">Aç</button><button type="button" data-del="${i}" aria-label="${esc(s.ad)} senaryosunu sil">Sil</button></li>`; }).join('');
+};
+['#p-ad','#p-ton','#p-u','#p-c','#p-h'].forEach(id => $(id).addEventListener('input', calc));
+document.querySelectorAll('.presets [data-t]').forEach(b => b.addEventListener('click', () => { $('#p-ton').value = b.dataset.t; calc(); }));
+$('#pf').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = load(); a.unshift(read());
+  if (!store(a.slice(0, 12))) { $('#empty').style.display = 'block'; $('#empty').textContent = 'Bu tarayıcı kayıt yapmaya izin vermiyor; hesap yine de çalışıyor.'; return; }
+  list();
+});
+$('#p-reset').addEventListener('click', () => write(DEF));
+$('#list').addEventListener('click', e => {
+  const o = e.target.dataset.open, d = e.target.dataset.del, a = load();
+  if (o !== undefined && a[+o]) write(a[+o]);
+  if (d !== undefined) { a.splice(+d, 1); store(a); list(); }
+});
+calc(); list();
+}
+</script>
+</body>
+</html>
